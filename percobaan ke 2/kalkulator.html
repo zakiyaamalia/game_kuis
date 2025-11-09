@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Diskon - Diskon Seru!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">DISKON SERU!</a>
+            <div class="nav-links">
+                <a href="materi.html">📖 Materi</a>
+                <a href="video.html">▶️ Video</a>
+                <a href="latihan.html">✏️ Latihan</a>
+                <a href="kalkulator.html">🧮 Kalkulator</a>
+                <a href="game_kuis.html" class="btn-primary">🎮 Diskon Game!</a>
+                <a href="tentang.html">🙋 Kami</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="kalkulator-page">
+        <h2>🧮 Kalkulator Diskon Cepat!</h2>
+        <p>Masukkan harga dan persen diskon untuk melihat hasilnya secara otomatis. Gunakan kalkulator untuk memverifikasi dari hasil perhitunganmu!</p>
+        
+        <div class="kalkulator-form">
+            <div class="input-group">
+                <label for="hargaAwal">Harga Awal (Rp):</label>
+                <input type="number" id="hargaAwal" placeholder="Contoh: 200000" min="0">
+            </div>
+            <div class="input-group">
+                <label for="persenDiskon">Persen Diskon (%):</label>
+                <input type="number" id="persenDiskon" placeholder="Contoh: 25" min="0" max="100">
+            </div>
+            
+            <button id="hitungButton" class="btn-primary">💰 Hitung Hasil Diskon</button>
+            
+            <div id="hasilHitungan" class="hasil-box" style="margin-top: 30px; display: none;">
+                <h3>Hasil Perhitungan:</h3>
+                <p>Nilai Potongan (Diskon): <span id="nilaiPotongan" style="font-weight: 700; color: #F44336;">Rp 0</span></p>
+                <p>Harga Akhir (Dibayar): <span id="hargaAkhir" style="font-weight: 700; color: #4CAF50;">Rp 0</span></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="kalkulator.js"></script>
+    
+    <footer>
+        <p>&copy; 2024 Belajar Diskon Interaktif | Dibuat untuk Siswa Kelas VII</p>
+    </footer>
+</body>
+</html>

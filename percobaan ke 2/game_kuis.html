@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diskon Mystery Box - Game Kuis Diskon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> 
+    <style>
+        /* Gaya umum */
+        body { margin: 0; padding: 0; }
+        main { 
+            max-width: 900px; /* Lebar maksimal konten */
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        /* Area Panduan */
+        #game-guide {
+            padding: 15px 20px;
+            border-radius: 8px;
+            background-color: #ffe0b2;
+            border: 1px solid #ffb74d;
+            margin-bottom: 20px;
+        }
+
+        /* Area Game Utama */
+        #game-container {
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        /* Area Papan Peringkat (Selalu terlihat di bawah) */
+        #leaderboard-area {
+            padding: 15px;
+            border-radius: 10px;
+            background-color: #e8f5e9;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        /* Gaya Tombol, Kotak, dll. */
+        .mystery-boxes {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        .box-btn {
+            padding: 30px 20px;
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            width: 120px;
+            box-shadow: 0 4px #e68900;
+            transition: transform 0.1s;
+        }
+        .box-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px #e68900;
+        }
+        .data-display {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        .decision-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        /* Style untuk tombol dinamis Lanjut/Selesai */
+        .btn-lanjut, .btn-selesai {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+        }
+        .btn-lanjut {
+            background-color: #4CAF50; /* Hijau */
+            color: white;
+        }
+        .btn-selesai {
+            background-color: #f44336; /* Merah */
+            color: white;
+        }
+        /* Style untuk tombol utama */
+        .btn-primary { 
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 5px; 
+            background-color: #007bff; 
+            color: white; 
+            cursor: pointer; 
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        .score-board {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e0f7fa;
+            border-radius: 6px;
+        }
+        .disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 5px 0;
+            border-bottom: 1px dotted #ccc;
+        }
+        
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">DISKON SERU!</a>
+            <div class="nav-links">
+                <a href="materi.html">📖 Materi</a>
+                <a href="video.html">▶️ Video</a>
+                <a href="latihan.html">✏️ Latihan</a>
+                <a href="kalkulator.html">🧮 Kalkulator</a>
+                <a href="game_kuis.html" class="btn-primary">🎮 Diskon Game!</a>
+                <a href="tentang.html">🙋 Kami</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="game-page-main"> 
+
+        <div id="game-guide">
+            <h2>📜 Panduan Game Diskon Mystery Box</h2>
+            <p><strong>Tujuan:</strong> Kumpulkan total nilai diskon Rupiah sebanyak-banyaknya sebelum Nyawa habis (3 kali salah hitung) atau sebelum Kotak ZONK muncul.</p>
+            
+            <ol style="text-align: left; max-width: 600px; margin: 10px auto; padding-left: 20px;">
+                <li>Pilih Kotak: Di setiap ronde, pilih salah satu kotak. Kotak akan menampilkan Harga Awal barang dan Persentase Diskon (Mystery Box).</li>
+                <li>Wajib Hitung: Anda harus menghitung sendiri nilai Rupiah dari diskon tersebut dan memasukkan jawabannya.</li>
+                <li>Nyawa (❤️): Jika jawaban salah, Anda kehilangan 1 Nyawa dan diskon ronde ini hangus. Anda punya 3 Nyawa.</li>
+                <li>Ambil Risiko: Jika jawaban benar, Anda memilih "Lanjut" (diskon diakumulasi, risiko ZONK naik 10%) atau "Ambil Hadiah" (permainan selesai, skor diamankan).</li>
+                <li>Kotak ZONK: Semakin sering Lanjut, semakin besar risiko Kotak ZONK. Jika ZONK muncul, skor total Anda dikurangi 50%.</li>
+            </ol>
+            <p style="font-weight: bold; text-align: center; color: #d35400;">Penting: Nyawa habis (3 kali salah hitung) atau muncul ZONK, permainan berakhir!</p>
+        </div>
+        
+        <div id="game-container">
+            <h2>Game Diskon Mystery Box</h2>
+            
+            <div id="start-screen" style="text-align: center;">
+                <p style="font-weight: bold; margin-top: 15px;">Silahkan isi nama Anda di bawah ini untuk memulai tantangan!</p>
+                <input type="text" id="player-name-input" placeholder="Nama Lengkap Siswa" style="padding: 10px; margin-bottom: 20px; font-size: 1.1em; border-radius: 5px;">
+                
+                <button class="btn-primary" onclick="startGame()" id="start-game-btn" disabled>Mulai Game →</button>
+            </div>
+
+            <div id="main-game-area" style="display: none;">
+                
+                <h3 style="text-align: center;">Selamat datang, <span id="current-player-name"></span>!</h3>
+                <div class="score-board">
+                    <p>Nyawa Tersisa: <strong id="lives-display">❤️❤️❤️</strong></p>
+                    <p>Total Diskon Diamankan: <strong id="current-score">Rp0</strong></p>
+                    <p>Risiko Kotak ZONK: <strong id="risk-level">0%</strong></p>
+                </div>
+                
+                <h3 style="text-align: center;">Pilih 1 dari 3 Kotak:</h3>
+                <div class="mystery-boxes" id="box-selection">
+                    <button class="box-btn" onclick="openBox()">Kotak A</button>
+                    <button class="box-btn" onclick="openBox()">Kotak B</button>
+                    <button class="box-btn" onclick="openBox()">Kotak C</button>
+                </div>
+
+                <div id="round-result" class="data-display" style="display: none;">
+                    </div>
+
+                <div id="decision-area" class="decision-buttons" style="display: none;">
+                    <button class="btn-lanjut" onclick="lanjutRound()">Lanjut Buka Kotak (Ambil Risiko)</button>
+                    <button class="btn-selesai" onclick="endGame('Ambil Hadiah')">Ambil Hadiah & Selesai</button>
+                </div>
+
+                <div id="game-message" style="text-align: center; margin-top: 20px; font-weight: bold;"></div>
+
+            </div>
+
+            <div id="end-screen" style="display: none; text-align: center;">
+                <h3>GAME OVER! 💸</h3>
+                <div id="final-score-display" class="result-box" style="padding: 20px;"></div>
+                <button class="btn-primary" onclick="window.location.reload()">Main Lagi! 🔄</button>
+            </div>
+            
+        </div>
+        
+        <div id="leaderboard-area">
+            <h3 style="margin-top: 0;">🏆 Papan Peringkat Kelas</h3>
+            <div id="leaderboard-list">
+                </div>
+        </div>
+    
+        </div>
+    
+    <button class="btn-primary" onclick="promptResetLeaderboard()" id="reset-leaderboard-btn" style="margin-top: 20px;">
+        ⚙️ Reset Papan Peringkat (Pemilik)
+    </button>
+</div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 Belajar Diskon Interaktif | Game Diskon Mystery Box</p>
+    </footer>
+    <script src="game.js"></script> 
+</body>
+</html>

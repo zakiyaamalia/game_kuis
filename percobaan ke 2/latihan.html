@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Diskon - Diskon Seru!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> 
+    <style>
+        /* Gaya dasar untuk tombol PG */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .option-button, .pg-btn {
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .option-button.correct, .pg-btn.correct {
+            background-color: #e8f5e9; /* Hijau muda */
+            border-color: green;
+            font-weight: bold;
+        }
+        .option-button.incorrect, .pg-btn.incorrect {
+            background-color: #ffebee; /* Merah muda */
+            border-color: red;
+        }
+        .feedback-box {
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">DISKON SERU!</a>
+            <div class="nav-links">
+                <a href="materi.html">📖 Materi</a>
+                <a href="video.html">▶️ Video</a>
+                <a href="latihan.html">✏️ Latihan</a>
+                <a href="kalkulator.html">🧮 Kalkulator</a>
+                <a href="game_kuis.html" class="btn-primary">🎮 Diskon Game!</a>
+                <a href="tentang.html">🙋 Kami</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="latihan-page">
+        <h2>✏️ Uji Kemampuanmu! Latihan Diskon Interaktif</h2>
+        <p>Pilih mode latihanmu. Soal akan diacak setiap kali kamu memulai!</p>
+
+        <div id="pg-section" class="soal-latihan" style="margin-bottom: 40px;">
+            <h3 style="border-bottom: 2px solid var(--color-primary);">🎯 Soal Pilihan Ganda (5 Soal Dasar)</h3>
+            
+            <div id="pg-start-screen" style="text-align: center; padding: 20px;">
+                <p>Ayo uji pemahaman konsep dasar diskonmu!</p>
+                <button class="btn-primary" onclick="startQuiz('pg')">Mulai Latihan Pilihan Ganda →</button>
+            </div>
+
+            <div id="pg-quiz-area" style="display: none;">
+                <p id="pg-status" style="text-align: right; font-weight: bold; margin-bottom: 15px;">Soal X dari 5</p>
+                <div id="pg-question-content">
+                    </div>
+                <div id="pg-feedback-box" class="feedback-box"></div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button id="pg-next-btn" class="btn-primary" onclick="nextSoal('pg')" disabled>Lanjut Soal →</button>
+                </div>
+            </div>
+
+            <div id="pg-result-screen" class="result-box" style="display: none; text-align: center;">
+                <div id="pg-score"></div>
+                <button class="btn-primary" onclick="window.location.reload()">🔄 Ulangi Latihan</button>
+            </div>
+        </div>
+
+
+        <div id="esai-section" class="soal-latihan">
+            <h3 style="border-bottom: 2px solid var(--color-secondary);">✍️ Soal Esai (3 Soal Mendalam)</h3>
+            
+            <div id="esai-start-screen" style="text-align: center; padding: 20px;">
+                <p>Ayo latih kemampuan hitungan diskonmu!</p>
+                <button class="btn-primary" onclick="startQuiz('esai')">Mulai Latihan Esai →</button>
+            </div>
+
+            <div id="esai-quiz-area" style="display: none;">
+                <p id="esai-status" style="text-align: right; font-weight: bold; margin-bottom: 15px;">Soal X dari 3</p>
+                
+                <div id="esai-question-content">
+                    </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button id="esai-next-btn" class="btn-primary" onclick="nextSoal('esai')" disabled>Lanjut Soal →</button>
+                </div>
+            </div>
+            
+            <div id="esai-result-screen" class="result-box" style="display: none; text-align: center;">
+                <div id="esai-score"></div>
+                <button class="btn-primary" onclick="window.location.reload()">🔄 Ulangi Latihan</button>
+            </div>
+        </div>
+        
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 Belajar Diskon Interaktif | Dibuat untuk Siswa Kelas VII</p>
+    </footer>
+    <script src="latihan.js"></script> 
+</body>
+</html>

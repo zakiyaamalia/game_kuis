@@ -1,0 +1,535 @@
+/* Warna Dasar */
+:root {
+    --color-primary: #FFA500; /* Oranye Cerah */
+    --color-secondary: #ADD8E6; /* Biru Muda */
+    --color-text-dark: #2C3E50; /* Biru Tua */
+    --color-background: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+}
+
+/* Navigasi */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-secondary);
+    padding: 17px 5%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    text-decoration: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--color-text-dark);
+    margin-left: 20px;
+    padding: 2px 12px;
+    transition: background-color 0.3s, color 0.3s;
+    border-radius: 5px;
+}
+
+.nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-primary {
+    background-color: var(--color-primary) !important;
+    color: white !important;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: #ff8c00 !important; /* Oranye sedikit lebih gelap */
+}
+
+/* Konten Utama */
+main {
+    padding: 5px 3%;
+    min-height: 0vh;
+}
+
+h1, h2, h3 {
+    color: var(--color-primary);
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* Responsif Dasar */
+@media (max-width: 758px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 10px;
+    }
+    .nav-links a {
+        margin: 10px 0;
+        width: 100%;
+    }
+}
+
+/* Gaya Khusus Game */
+#game-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: #f9f9f9;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.timer-box {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.question-text {
+    font-size: 1.2em;
+    margin-bottom: 25px;
+    padding: 15px;
+    background-color: white;
+    border-left: 5px solid var(--color-secondary);
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.option-button {
+    background-color: white;
+    border: 2px solid var(--color-secondary);
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.2s, transform 0.1s;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1em;
+}
+
+.option-button:hover:not(.disabled) {
+    background-color: #e0f7fa; /* Aksen biru muda */
+    transform: translateY(-2px);
+}
+
+/* Status Jawaban */
+.correct {
+    background-color: #A3D89D; /* Hijau muda */
+    border-color: #4CAF50; /* Hijau */
+    color: white;
+    font-weight: 600;
+}
+
+.incorrect {
+    background-color: #FFB3A7; /* Merah muda */
+    border-color: #F44336; /* Merah */
+    color: white;
+    font-weight: 600;
+}
+
+/* Hasil Akhir */
+.result-box {
+    text-align: center;
+    padding: 50px;
+    background-color: var(--color-secondary);
+    border-radius: 15px;
+}
+
+#final-score {
+    font-size: 3em;
+    color: var(--color-primary);
+    font-weight: 700;
+    display: block;
+    margin: 10px 0;
+}
+
+/* Gaya Beranda (Home) */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, var(--color-secondary) 10%, rgba(255, 255, 255, 0.8) 100%);
+    border-radius: 15px;
+    margin-bottom: 40px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.hero-title {
+    font-size: 3em;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.hero-description {
+    font-size: 1.2em;
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+    color: var(--color-text-dark);
+}
+
+.main-actions a {
+    text-decoration: none;
+    font-size: 1.2em;
+    padding: 15px 30px;
+    margin: 10px;
+    border-radius: 50px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-weight: 600;
+}
+
+.main-actions a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-material {
+    background-color: var(--color-text-dark); /* Biru Tua */
+    color: white;
+}
+
+.btn-game {
+    background-color: var(--color-primary); /* Oranye */
+    color: white;
+}
+
+/* Gaya Halaman Materi */
+.materi-section h3 {
+    border-bottom: 3px solid var(--color-primary);
+    padding-bottom: 5px;
+    margin-top: 30px;
+    color: var(--color-text-dark);
+}
+
+.example-box, .rumus-box, .kesimpulan-box {
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+}
+
+.example-box {
+    background-color: var(--color-secondary);
+    border: 1px dashed var(--color-text-dark);
+}
+
+.rumus-box {
+    background-color: #f0f8ff; /* Light Blue */
+    border: 2px solid var(--color-secondary);
+    text-align: center;
+    font-size: 1.2em;
+}
+/* Memastikan rumus LaTeX (jika dirender) terlihat jelas */
+.rumus-box span {
+    display: block;
+    padding: 10px;
+    font-family: 'Times New Roman', serif; /* Font untuk rumus */
+}
+
+.kesimpulan-box {
+    background-color: var(--color-primary);
+    color: white;
+    font-weight: 600;
+    border-left: 5px solid var(--color-text-dark);
+}
+
+/* Gaya Umum Form/Input */
+.input-group, .input-check {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid var(--color-secondary);
+    border-radius: 5px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+input[type="number"]:focus {
+    border-color: var(--color-primary);
+    outline: none;
+}
+
+.check-btn {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.soal-latihan {
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* Gaya Feedback (Latihan) */
+.feedback-box {
+    margin-top: 10px;
+    padding: 0;
+    border-radius: 5px;
+}
+
+/* Gaya Kalkulator (Hasil) */
+.hasil-box {
+    padding: 20px;
+    border: 2px dashed var(--color-primary);
+    background-color: #fff9f0;
+    border-radius: 10px;
+}
+
+/* --- Gaya Umum Form/Input (Untuk Latihan dan Kalkulator) --- */
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--color-text-dark);
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--color-secondary); /* Border biru muda */
+    border-radius: 8px;
+    font-size: 1.1em;
+    transition: border-color 0.3s;
+}
+
+input[type="number"]:focus {
+    border-color: var(--color-primary); /* Border oranye saat fokus */
+    outline: none;
+}
+
+/* --- Gaya Kalkulator (Output) --- */
+.kalkulator-form {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary {
+    /* Pastikan gaya tombol utama ini sudah benar */
+    background-color: var(--color-primary); 
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #ff8c00; /* Oranye gelap */
+}
+
+.hasil-box {
+    padding: 25px;
+    border: 2px dashed var(--color-primary);
+    background-color: #fff9f0; /* Latar belakang krem muda */
+    border-radius: 10px;
+    margin-top: 30px;
+}
+
+.hasil-box p {
+    font-size: 1.1em;
+    margin: 8px 0;
+}
+/* --- Gaya Halaman Materi (materi.html) --- */
+
+/* Judul Sub-section */
+.materi-section h3 {
+    /* Garis bawah tebal untuk memisahkan bab */
+    border-bottom: 4px solid var(--color-primary); 
+    padding-bottom: 8px;
+    margin-top: 35px;
+    color: var(--color-text-dark);
+    font-size: 1.6em;
+}
+
+/* Kotak untuk Contoh Penggunaan */
+.example-box {
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 12px;
+    background-color: var(--color-secondary); /* Biru Muda */
+    border: 3px dashed var(--color-text-dark); /* Garis putus-putus untuk menarik perhatian */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Kotak untuk Rumus Wajib */
+.rumus-box {
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 12px;
+    background-color: #f0f8ff; /* Latar belakang sangat muda */
+    border: 2px solid var(--color-primary); /* Border Oranye */
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+/* Gaya untuk Rumus (menggunakan display untuk memastikan terpisah) */
+.rumus-box span {
+    display: block;
+    padding: 10px;
+    color: var(--color-text-dark);
+    font-family: 'Times New Roman', serif; /* Font klasik untuk rumus agar mudah dibaca */
+}
+
+/* Kotak untuk Kesimpulan / Poin Penting */
+.kesimpulan-box {
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 8px;
+    background-color: var(--color-primary); /* Latar belakang Oranye */
+    color: white;
+    font-weight: 700;
+    border-left: 8px solid var(--color-text-dark);
+}
+
+/* Gaya untuk list (jika menggunakan ol/ul) */
+ol {
+    margin-left: 20px;
+    padding-left: 10px;
+}
+ol li {
+    margin-bottom: 10px;
+}
+
+/* --- Gaya Halaman Game Kuis --- */
+#game-container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #f9f9f9; /* Latar belakang abu-abu sangat muda */
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.timer-box {
+    background-color: var(--color-primary); /* Oranye */
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.2em;
+    transition: background-color 0.5s; /* Untuk efek saat waktu hampir habis */
+}
+
+.question-text {
+    font-size: 1.3em;
+    font-weight: 600;
+    margin-bottom: 30px;
+    padding: 15px;
+    background-color: white;
+    border-left: 5px solid var(--color-secondary); /* Aksen Biru Muda */
+    border-radius: 5px;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.option-button {
+    background-color: white;
+    border: 2px solid var(--color-secondary);
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.2s, transform 0.1s;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1em;
+    width: 100%;
+}
+
+.option-button:hover:not(.disabled) {
+    background-color: #e0f7fa; /* Aksen biru muda saat di-hover */
+    transform: translateY(-2px);
+}
+
+/* Status Jawaban */
+.correct {
+    background-color: #A3D89D !important; /* Hijau muda */
+    border-color: #4CAF50 !important;
+    color: var(--color-text-dark) !important;
+    font-weight: 700;
+}
+
+.incorrect {
+    background-color: #FFB3A7 !important; /* Merah muda */
+    border-color: #F44336 !important;
+    color: var(--color-text-dark) !important;
+    font-weight: 700;
+}
+
+/* Hasil Akhir */
+.result-box {
+    text-align: center;
+    padding: 50px;
+    background-color: var(--color-secondary);
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#final-score {
+    font-size: 4em;
+    color: var(--color-primary);
+    font-weight: 700;
+    display: block;
+    margin: 10px 0;
+}
